@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFlow - Usługi Automatyzacji i Integracji</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #27ae60;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #27ae60;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #27ae60;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #27ae60;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .service-card p {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .service-list {
+            list-style: none;
+            font-size: 0.95rem;
+            color: #34495e;
+        }
+
+        .service-list li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        /* Case Studies */
+        .case-studies {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .case-study {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .case-study:nth-child(even) {
+            direction: rtl;
+        }
+
+        .case-study:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .case-study-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .case-study-content p {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .result {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #27ae60;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 0.5rem;
+        }
+
+        .case-study-image {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            border-radius: 10px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 5rem 5%;
+            background: #f8f9fa;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #27ae60;
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: #27ae60;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: #7f8c8d;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .pricing-button {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .pricing-button:hover {
+            background: #229954;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .case-study {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study:nth-child(even) {
+                direction: ltr;
+            }
+
+            .results {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">DataFlow</div>
+        <ul>
+            <li><a href="#services">Usługi</a></li>
+            <li><a href="#cases">Projekty</a></li>
+            <li><a href="#pricing">Cennik</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Automatyzuj Swoją Pracę</h1>
+        <p>Integracje API, przetwarzanie danych i raporty - wszystko w jednym miejscu</p>
+        <a href="#pricing" class="cta-button">Zacznij projekt</a>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <h2 class="section-title">Nasze Usługi</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔗</div>
+                <h3>Integracje API</h3>
+                <p>Łączymy Twoje systemy w jedną spójną całość</p>
+                <ul class="service-list">
+                    <li>Salesforce, HubSpot, Zapier</li>
+                    <li>Synchronizacja w czasie rzeczywistym</li>
+                    <li>Obsługa błędów i monitoring</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Przetwarzanie Danych</h3>
+                <p>Czyszczenie, transformacja i analiza danych</p>
+                <ul class="service-list">
+                    <li>Czyszczenie brudnych danych</li>
+                    <li>Konwersja formatów (CSV, JSON, Excel)</li>
+                    <li>Deduplikacja i standaryzacja</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Raporty i Dashboardy</h3>
+                <p>Automatyczne generowanie raportów</p>
+                <ul class="service-list">
+                    <li>Raporty codzienne/tygodniowe/miesięczne</li>
+                    <li>Wizualizacje i wykresy</li>
+                    <li>Wysyłka emailem na życzenie</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🕷️</div>
+                <h3>Web Scraping</h3>
+                <p>Zbieranie danych z internetu</p>
+                <ul class="service-list">
+                    <li>Monitorowanie cen konkurentów</li>
+                    <li>Zbieranie leadów</li>
+                    <li>Śledzenie trendów rynkowych</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Automatyzacja Procesów</h3>
+                <p>Wyeliminuj powtarzalną pracę</p>
+                <ul class="service-list">
+                    <li>Automatyczne faktury i rachunki</li>
+                    <li>Workflow'i biznesowe</li>
+                    <li>Powiadomienia i alerty</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛠️</div>
+                <h3>Wsparcie Techniczne</h3>
+                <p>Pomoc na każdym kroku</p>
+                <ul class="service-list">
+                    <li>Konsultacje bezpłatne</li>
+                    <li>Wsparcie 24/7</li>
+                    <li>Utrzymanie i aktualizacje</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies" id="cases">
+        <h2 class="section-title">Nasze Projekty</h2>
+
+        <div class="case-study">
+            <div class="case-study-image">📦</div>
+            <div class="case-study-content">
+                <h3>E-commerce: Automatyzacja Zamówień</h3>
+                <p>Polska firma e-commerce miała problem z ręcznym przetwarzaniem zamówień. Stworzyliśmy system, który automatycznie synchronizuje zamówienia z Shopify do systemu accounting i wysyła powiadomienia do magazynu.</p>
+                <div class="results">
+                    <div class="result">
+                        <div class="result-value">40h</div>
+                        <div class="result-label">Oszczędzone/tydzień</div>
+                    </div>
+                    <div class="result">
+                        <div class="result-value">99.9%</div>
+                        <div class="result-label">Dokładność</div>
+                    </div>
+                    <div class="result">
+                        <div class="result-value">2 m-ce</div>
+                        <div class="result-label">ROI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-study">
+            <div class="case-study-image">📊</div>
+            <div class="case-study-content">
+                <h3>Marketing: Raporty Automatyczne</h3>
+                <p>Agencja marketingowa spędzała 20 godzin tygodniowo na tworzeniu raportów dla klientów. Wdrożyliśmy system, który generuje raporty automatycznie każdego poniedziałku rano i wysyła je emailem.</p>
+                <div class="results">
+                    <div class="result">
+                        <div class="result-value">20h</div>
+                        <div class="result-label">Oszczędzone/tydzień</div>
+                    </div>
+                    <div class="result">
+                        <div class="result-value">100%</div>
+                        <div class="result-label">Spójność</div>
+                    </div>
+                    <div class="result">
+                        <div class="result-value">3 m-ce</div>
+                        <div class="result-label">ROI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-study">
+            <div class="case-study-image">🔗</div>
+            <div class="case-study-content">
+                <h3>B2B: Integracja CRM</h3>
+                <p>Firma B2B miała dane rozproszone między CRM, email i systemem accounting. Stworzyliśmy integrację, która synchronizuje wszystko w czasie rzeczywistym i eliminuje duplikaty.</p>
+                <div class="results">
+                    <div class="result">
+                        <div class="result-value">30h</div>
+                        <div class="result-label">Oszczędzone/miesiąc</div>
+                    </div>
+                    <div class="result">
+                        <div class="result-value">0</div>
+                        <div class="result-label">Błędy</div>
+                    </div>
+                    <div class="result">
+                        <div class="result-value">1 m-c</div>
+                        <div class="result-label">ROI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Cennik</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price">PLN 3,000<span class="price-period">/projekt</span></div>
+                <ul class="pricing-features">
+                    <li>Prosta integracja (2 systemy)</li>
+                    <li>Wsparcie email</li>
+                    <li>Dokumentacja</li>
+                    <li>30 dni wsparcia</li>
+                </ul>
+                <button class="pricing-button">Zainteresowany</button>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Professional</h3>
+                <div class="price">PLN 8,000<span class="price-period">/projekt</span></div>
+                <ul class="pricing-features">
+                    <li>Zaawansowana integracja (3-5 systemów)</li>
+                    <li>Wsparcie 24/7</li>
+                    <li>Raporty i monitoring</li>
+                    <li>90 dni wsparcia</li>
+                    <li>Aktualizacje gratis</li>
+                </ul>
+                <button class="pricing-button">Zainteresowany</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="price">Od PLN 20,000<span class="price-period">/projekt</span></div>
+                <ul class="pricing-features">
+                    <li>Niestandardowe rozwiązania</li>
+                    <li>Dedykowany support</li>
+                    <li>SLA gwarancja 99.9%</li>
+                    <li>Wsparcie na życzenie</li>
+                    <li>Konsultacje strategiczne</li>
+                </ul>
+                <button class="pricing-button">Skontaktuj się</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 DataFlow. Wszystkie prawa zastrzeżone.</p>
+    </footer>
+</body>
+</html>
